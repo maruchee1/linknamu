@@ -28,6 +28,9 @@ yarn-error.log*
 # local env files
 .env*.local
 
+# DB 접속 정보 메모 (절대 커밋하지 않음)
+MongoDB_User_Pw_Connect.txt
+
 # vercel
 .vercel
 
