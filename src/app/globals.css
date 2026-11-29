@@ -3,21 +3,40 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #3a2a21;
+  --muted: #8a6f60;
+  --bg-from: #fdf7ee;
+  --bg-via: #fcebdb;
+  --bg-to: #f9d3bb;
+  --glow-a: rgba(255, 190, 150, 0.55);
+  --glow-b: rgba(255, 226, 180, 0.7);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --foreground: #f6ebe3;
+    --muted: #bfa799;
+    --bg-from: #1a1411;
+    --bg-via: #231813;
+    --bg-to: #33211a;
+    --glow-a: rgba(214, 120, 78, 0.28);
+    --glow-b: rgba(190, 140, 80, 0.2);
   }
 }
 
+html {
+  background: var(--bg-from);
+}
+
 body {
+  min-height: 100dvh;
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(
+    165deg,
+    var(--bg-from) 0%,
+    var(--bg-via) 50%,
+    var(--bg-to) 100%
+  );
 }
 
 @layer utilities {
