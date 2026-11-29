@@ -1,18 +1,12 @@
-import LinkCard from "@/components/LinkCard";
+import LinkList from "@/components/LinkList";
 import Profile from "@/components/Profile";
+import { links } from "@/lib/links";
 
 const profile = {
   name: "마루치",
   bio: "풀스택 개발자 : 요즘에는 AI 개발에 관심이 많아요",
   imageUrl: "/profile.png",
 };
-
-// 보여 주기용 더미 데이터: 실제 내용으로 교체 예정
-const links = [
-  { title: "GitHub", url: "https://github.com" },
-  { title: "LinkedIn", url: "https://www.linkedin.com" },
-  { title: "Blog", url: "https://example.com" },
-];
 
 export default function Home() {
   return (
@@ -30,13 +24,7 @@ export default function Home() {
           bio={profile.bio}
           imageUrl={profile.imageUrl}
         />
-        <ul className="mt-12 flex w-full flex-col gap-5">
-          {links.map((link) => (
-            <li key={link.title}>
-              <LinkCard title={link.title} url={link.url} />
-            </li>
-          ))}
-        </ul>
+        <LinkList links={links} />
       </main>
     </div>
   );
